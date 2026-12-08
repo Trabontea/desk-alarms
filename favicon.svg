@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Bells -->
+  <path d="M6 18a12 12 0 0 1 16-11z" fill="#f59e0b"/>
+  <path d="M58 18a12 12 0 0 0-16-11z" fill="#f59e0b"/>
+  <!-- Legs -->
+  <path d="M16 54l-5 7M48 54l5 7" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round"/>
+  <!-- Clock body -->
+  <circle cx="32" cy="35" r="24" fill="#38bdf8"/>
+  <circle cx="32" cy="35" r="19" fill="#0f172a"/>
+  <!-- Hands -->
+  <path d="M32 35V22M32 35l9 6" stroke="#22c55e" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="32" cy="35" r="3" fill="#e2e8f0"/>
+</svg>

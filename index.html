@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Desk Break Alarms</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>Desk Break Alarms</h1>
+      <p class="subtitle">Press <strong>Start</strong> and both reminders begin counting down.</p>
+    </header>
+
+    <section class="timers">
+      <article class="timer" id="timer-stand" data-minutes="45">
+        <div class="icon" aria-hidden="true">🧍</div>
+        <h2>Stand up</h2>
+        <p class="desc">Every 45 minutes</p>
+        <div class="time" aria-live="off">45:00</div>
+        <div class="bar"><div class="fill"></div></div>
+      </article>
+
+      <article class="timer" id="timer-water" data-minutes="60">
+        <div class="icon" aria-hidden="true">💧</div>
+        <h2>Drink water</h2>
+        <p class="desc">Every 60 minutes</p>
+        <div class="time" aria-live="off">60:00</div>
+        <div class="bar"><div class="fill"></div></div>
+      </article>
+    </section>
+
+    <div class="controls">
+      <button id="btn-start" class="btn primary">Start</button>
+      <button id="btn-pause" class="btn" disabled>Pause</button>
+      <button id="btn-reset" class="btn" disabled>Reset</button>
+    </div>
+
+    <p class="hint">Keep this tab open. The alarm still rings when the tab is in the background.</p>
+  </main>
+
+  <!-- Popups -->
+  <dialog id="dialog-stand" class="popup">
+    <div class="popup-icon" aria-hidden="true">🧍</div>
+    <h2>Time to get up!</h2>
+    <p>You've been sitting for 45 minutes. Stand up, stretch and walk around for a few minutes.</p>
+    <button class="btn primary" data-dismiss="stand">Done, restart timer</button>
+  </dialog>
+
+  <dialog id="dialog-water" class="popup">
+    <div class="popup-icon" aria-hidden="true">💧</div>
+    <h2>Drink some water!</h2>
+    <p>An hour has passed. Have a glass of water to stay hydrated.</p>
+    <button class="btn primary" data-dismiss="water">Done, restart timer</button>
+  </dialog>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
