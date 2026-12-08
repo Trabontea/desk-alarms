@@ -17,6 +17,7 @@ Built with plain HTML, CSS and JavaScript, using the [Inter](https://rsms.me/int
 - Popup reminder for each alarm
 - Desktop notifications, if you allow them when you first click Start
 - Next countdown shown in the browser tab title
+- While an alarm rings, the tab title and icon flash (visible even from another tab), the page behind the popup pulses in the alarm's color, and phones vibrate
 - Countdowns follow the real clock, so they stay accurate when the tab is in the background
 
 ## Getting started
@@ -55,6 +56,7 @@ Unit tests use [Vitest](https://vitest.dev/) with [jsdom](https://github.com/jsd
 | `theme.test.js`         | Theme switching and remembering the choice                                |
 | `config.test.js`        | Settings are valid and match the cards and popups in `index.html`         |
 | `html-includes.test.js` | The `<include>` partials system, and that `index.html` expands fully      |
+| `attention.test.js`     | Flashing tab title and favicon, vibration                                 |
 | `main.test.js`          | The whole app on the real page: Start, Pause, alarms ringing, Done, Reset |
 
 The tests also run on GitHub before every deploy: if one fails, the site is not published.
@@ -118,6 +120,7 @@ site-alarm/
 │   ├── sound.js         # Alarm sound (Web Audio API)
 │   ├── notifications.js # Desktop notifications
 │   ├── ui.js            # Draws the cards, buttons and tab title
+│   ├── attention.js     # Flashing tab title / favicon and vibration while ringing
 │   └── theme.js         # Light / dark theme switcher
 ├── favicon.svg    # Alarm clock icon
 ├── tests/          # Unit tests (Vitest)

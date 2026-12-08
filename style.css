@@ -397,6 +397,18 @@ h2 {
   animation: pop .3s ease-out;
 }
 
+/* The page behind the popup pulses in the alarm's color */
+#dialog-stand::backdrop { --alarm-color: var(--stand); }
+#dialog-water::backdrop { --alarm-color: var(--water); }
+
+.popup[open]::backdrop {
+  animation: alarm-pulse 2s ease-in-out infinite;
+}
+
+@keyframes alarm-pulse {
+  50% { background: color-mix(in srgb, var(--alarm-color, #ef4444) 45%, rgb(0 0 0 / .6)); }
+}
+
 .popup-icon {
   font-size: 4rem;
   animation: bounce 1s infinite;
@@ -434,6 +446,7 @@ h2 {
   .timer[data-state="ringing"],
   .timer[data-state="running"] .status::before,
   .popup[open],
+  .popup[open]::backdrop,
   .popup-icon {
     animation: none;
   }

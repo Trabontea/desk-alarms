@@ -5,6 +5,7 @@ import { initAudio, startAlarmSound } from './sound.js';
 import { requestNotificationPermission, notify } from './notifications.js';
 import { renderCard, renderTabTitle, renderControls } from './ui.js';
 import { initThemeToggle } from './theme.js';
+import { renderAttention, startVibration, stopVibration } from './attention.js';
 
 const buttons = {
   start: document.getElementById('btn-start'),
@@ -29,6 +30,7 @@ function render() {
   const now = Date.now();
   for (const alarm of alarms) renderCard(alarm.card, alarm.countdown, now);
   renderTabTitle(alarms.map(a => a.countdown), now);
+  renderAttention(alarms.filter(a => a.countdown.ringing).map(a => a.config.notification.title), now);
   renderControls(buttons, appState);
 }
 
@@ -38,12 +40,14 @@ function ring(alarm) {
   alarm.stopSound = startAlarmSound(alarm.config.tone);
   if (!alarm.dialog.open) alarm.dialog.showModal();
   notify(alarm.config.id, alarm.config.notification);
+  startVibration();
 }
 
 /** "Done" in the popup: silence the alarm and start its next round. */
 function dismiss(alarm) {
   alarm.stopSound?.();
   alarm.stopSound = null;
+  stopVibration();
   if (alarm.dialog.open) alarm.dialog.close();
   alarm.countdown.restart(appState === 'running');
   render();
