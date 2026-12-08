@@ -1,0 +1,22 @@
+<!-- Timer card. Parameters: id (matches js/config.js), icon, title, desc, time (starting time) -->
+<article class="timer" id="timer-{{ id }}" data-state="idle">
+  <header class="timer-head">
+    <span class="icon" aria-hidden="true">{{ icon }}</span>
+    <div class="timer-title">
+      <h2>{{ title }}</h2>
+      <p class="desc">{{ desc }}</p>
+    </div>
+    <span class="status">Ready</span>
+  </header>
+  <div class="ring">
+    <svg viewBox="0 0 120 120" aria-hidden="true">
+      <circle class="ring-track" cx="60" cy="60" r="52" />
+      <circle class="ring-fill" cx="60" cy="60" r="52" pathLength="100" />
+    </svg>
+    <div class="ring-center">
+      <div class="time">{{ time }}</div>
+      <div class="time-label">remaining</div>
+    </div>
+  </div>
+  <p class="next">Starts when you press Start</p>
+</article>
