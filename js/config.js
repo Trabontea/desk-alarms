@@ -1,7 +1,7 @@
 // ===== Settings: everything you might want to change lives here =====
 
 // Durations in minutes. Tip: set to 0.1 (6 seconds) while testing.
-export const STAND_MINUTES = 0.1;
+export const STAND_MINUTES = 45;
 export const WATER_MINUTES = 60;
 
 // Alarm loudness: 0 (silent) to 1 (maximum the browser can output).
